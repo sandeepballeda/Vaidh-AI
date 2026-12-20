@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 
@@ -15,7 +16,9 @@ QUERIES = PACK / "evaluation/retrieval_queries.jsonl"
 REFERENCES = PACK / "evaluation/retrieval_reference_passages.jsonl"
 
 BASE_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-TUNED_MODEL = "models/legal_reranker"
+
+CONFIG1_MODEL = "models/legal_reranker_config1"
+CONFIG2_MODEL = "models/legal_reranker_config2"
 
 CANDIDATE_K = 20
 TOP_K = 5
@@ -29,12 +32,10 @@ def read_jsonl(path):
 
 def load_model(name):
     print("Loading reranker:", name)
-
     tokenizer = AutoTokenizer.from_pretrained(name)
     model = AutoModelForSequenceClassification.from_pretrained(name)
     model.to("cpu")
     model.eval()
-
     return tokenizer, model
 
 
@@ -71,7 +72,6 @@ def unique_documents(results):
 
     for result in results:
         doc_id = result["document_id"]
-
         if doc_id not in seen:
             seen.add(doc_id)
             unique.append(result)
@@ -117,9 +117,16 @@ def main():
     hybrid = HybridSearch(str(CORPUS))
 
     base_tokenizer, base_model = load_model(BASE_MODEL)
-    tuned_tokenizer, tuned_model = load_model(TUNED_MODEL)
+    config1_tokenizer, config1_model = load_model(CONFIG1_MODEL)
+    config2_tokenizer, config2_model = load_model(CONFIG2_MODEL)
 
-    methods = ["hybrid", "base_reranker", "fine_tuned_reranker"]
+    methods = [
+        "hybrid",
+        "base_reranker",
+        "config1_reranker",
+        "config2_reranker",
+    ]
+
     results = {method: [] for method in methods}
 
     for query in queries:
@@ -142,8 +149,11 @@ def main():
             "base_reranker": rerank(
                 question, candidates, base_tokenizer, base_model
             ),
-            "fine_tuned_reranker": rerank(
-                question, candidates, tuned_tokenizer, tuned_model
+            "config1_reranker": rerank(
+                question, candidates, config1_tokenizer, config1_model
+            ),
+            "config2_reranker": rerank(
+                question, candidates, config2_tokenizer, config2_model
             ),
         }
 

@@ -1,10 +1,33 @@
 {
-  "baseline": {
-    "accuracy": 0.5341246290801187,
-    "macro_f1": 0.5151936082449065
+  "initial_transformer": {
+    "accuracy": 0.0830860534124629,
+    "macro_f1": 0.049384284244281096
   },
-  "transformer": {
+  "fine_tuned_transformer": {
     "accuracy": 0.7002967359050445,
     "macro_f1": 0.6775764675584601
+  },
+  "evaluation_details": {
+    "architecture": "sentence-transformers/all-MiniLM-L6-v2",
+    "labels": [
+      "OTHER",
+      "FACT",
+      "LEGAL_REFERENCE",
+      "LEGAL_INTERPRETATION",
+      "DOCUMENT_STATUS",
+      "ACTION_ITEM",
+      "DECISION",
+      "RECOMMENDATION",
+      "OPEN_QUESTION",
+      "RISK",
+      "SCHEDULED_EVENT",
+      "DEADLINE"
+    ],
+    "public_evaluation_examples": 337,
+    "initial_model": "Pretrained MiniLM with newly initialized classification head",
+    "fine_tuned_model": "models/meeting_transformer",
+    "training_data": "train.jsonl",
+    "development_data": "dev.jsonl",
+    "public_evaluation_data": "public_eval.jsonl"
   }
 }

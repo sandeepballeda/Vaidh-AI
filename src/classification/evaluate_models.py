@@ -1,6 +1,6 @@
+
 from pathlib import Path
 import json
-import joblib
 import torch
 
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
@@ -13,7 +13,7 @@ from sklearn.metrics import (
 
 from src.classification.meeting_classifier import LABELS, prepare_examples
 
-BASELINE_PATH = Path("models/meeting_baseline.joblib")
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 TRANSFORMER_PATH = Path("models/meeting_transformer")
 OUTPUT_DIR = Path("results/meeting_classification")
 
@@ -36,41 +36,9 @@ def calculate_metrics(actual, predicted):
     }
 
 
-def main():
-    device = torch.device(
-        "mps" if torch.backends.mps.is_available() else "cpu"
-    )
-
-    print("Evaluation device:", device)
-
-    examples = prepare_examples("public_eval")
-
-    texts = [example["text"] for example in examples]
-    actual = [example["label"] for example in examples]
-
-    print("Public evaluation examples:", len(examples))
-
-    # Baseline evaluation
-    print("\nEvaluating baseline...")
-
-    baseline = joblib.load(BASELINE_PATH)
-    baseline_preds = baseline.predict(texts).tolist()
-
-    # Transformer evaluation
-    print("Evaluating fine-tuned transformer...")
-
-    tokenizer = AutoTokenizer.from_pretrained(
-        TRANSFORMER_PATH,
-        local_files_only=True,
-    )
-
-    model = AutoModelForSequenceClassification.from_pretrained(
-        TRANSFORMER_PATH,
-        local_files_only=True,
-    ).to(device)
-
+def predict(model, tokenizer, texts, device):
     model.eval()
-    transformer_preds = []
+    predictions = []
 
     with torch.no_grad():
         for start in range(0, len(texts), BATCH_SIZE):
@@ -88,20 +56,74 @@ def main():
             }
 
             logits = model(**batch).logits
-            transformer_preds.extend(
-                logits.argmax(dim=1).cpu().tolist()
-            )
+            predictions.extend(logits.argmax(dim=1).cpu().tolist())
+
+    return predictions
+
+
+def main():
+    torch.manual_seed(42)
+
+    device = torch.device(
+        "mps" if torch.backends.mps.is_available() else "cpu"
+    )
+
+    print("Evaluation device:", device)
+
+    examples = prepare_examples("public_eval")
+    texts = [example["text"] for example in examples]
+    actual = [example["label"] for example in examples]
+
+    print("Public evaluation examples:", len(examples))
+
+    # Same tokenizer architecture for both models.
+    tokenizer = AutoTokenizer.from_pretrained(
+        MODEL_NAME,
+        local_files_only=True,
+    )
+
+    # Initial model: pretrained MiniLM with the same 12-label head.
+    print("\nEvaluating initial, untrained classification head...")
+
+    initial_model = AutoModelForSequenceClassification.from_pretrained(
+        MODEL_NAME,
+        num_labels=len(LABELS),
+        id2label={i: label for i, label in enumerate(LABELS)},
+        label2id={label: i for i, label in enumerate(LABELS)},
+        local_files_only=True,
+    ).to(device)
+
+    initial_preds = predict(initial_model, tokenizer, texts, device)
+
+    del initial_model
+    if device.type == "mps":
+        torch.mps.empty_cache()
+
+    # Fine-tuned model.
+    print("\nEvaluating fine-tuned MiniLM...")
+
+    tuned_tokenizer = AutoTokenizer.from_pretrained(
+        TRANSFORMER_PATH,
+        local_files_only=True,
+    )
+
+    tuned_model = AutoModelForSequenceClassification.from_pretrained(
+        TRANSFORMER_PATH,
+        local_files_only=True,
+    ).to(device)
+
+    tuned_preds = predict(tuned_model, tuned_tokenizer, texts, device)
 
     results = {
-        "baseline": calculate_metrics(actual, baseline_preds),
-        "transformer": calculate_metrics(actual, transformer_preds),
+        "initial_transformer": calculate_metrics(actual, initial_preds),
+        "fine_tuned_transformer": calculate_metrics(actual, tuned_preds),
     }
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     for name, predictions in [
-        ("baseline", baseline_preds),
-        ("transformer", transformer_preds),
+        ("initial_transformer", initial_preds),
+        ("fine_tuned_transformer", tuned_preds),
     ]:
         report = classification_report(
             actual,
@@ -128,17 +150,28 @@ def main():
             json.dumps(matrix.tolist(), indent=2)
         )
 
+    results["evaluation_details"] = {
+        "architecture": MODEL_NAME,
+        "labels": LABELS,
+        "public_evaluation_examples": len(examples),
+        "initial_model": "Pretrained MiniLM with newly initialized classification head",
+        "fine_tuned_model": str(TRANSFORMER_PATH),
+        "training_data": "train.jsonl",
+        "development_data": "dev.jsonl",
+        "public_evaluation_data": "public_eval.jsonl",
+    }
+
     (OUTPUT_DIR / "metrics.json").write_text(
         json.dumps(results, indent=2)
     )
 
-    print("\n========== MODEL COMPARISON ==========")
+    print("\n========== SAME-ARCHITECTURE COMPARISON ==========")
 
-    for name, metrics in results.items():
+    for name in ["initial_transformer", "fine_tuned_transformer"]:
         print(
             f"{name}: "
-            f"Accuracy={metrics['accuracy']:.4f}, "
-            f"Macro F1={metrics['macro_f1']:.4f}"
+            f"Accuracy={results[name]['accuracy']:.4f}, "
+            f"Macro F1={results[name]['macro_f1']:.4f}"
         )
 
     print("\nResults saved to:", OUTPUT_DIR)

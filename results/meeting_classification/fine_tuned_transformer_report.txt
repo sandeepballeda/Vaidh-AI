@@ -1,0 +1,18 @@
+                      precision    recall  f1-score   support
+
+               OTHER       0.57      0.85      0.68        34
+                FACT       0.00      0.00      0.00        41
+     LEGAL_REFERENCE       1.00      0.81      0.90        16
+LEGAL_INTERPRETATION       1.00      0.38      0.56        13
+     DOCUMENT_STATUS       0.28      0.94      0.43        16
+         ACTION_ITEM       0.93      0.91      0.92        58
+            DECISION       0.68      0.46      0.55        37
+      RECOMMENDATION       0.79      0.84      0.82        45
+       OPEN_QUESTION       0.84      0.67      0.74        24
+                RISK       0.55      0.86      0.67        14
+     SCHEDULED_EVENT       1.00      0.94      0.97        16
+            DEADLINE       0.82      1.00      0.90        23
+
+            accuracy                           0.70       337
+           macro avg       0.70      0.72      0.68       337
+        weighted avg       0.68      0.70      0.67       337

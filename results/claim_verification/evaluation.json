@@ -1,0 +1,71 @@
+{
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "accuracy": 1.0,
+  "results": [
+    {
+      "claim_id": "C01",
+      "expected": "supported_as_party_assertion",
+      "predicted": "supported_as_party_assertion",
+      "passed": true,
+      "reason": "The cited passage contains an attributed party statement."
+    },
+    {
+      "claim_id": "C02",
+      "expected": "unsupported_attribution",
+      "predicted": "unsupported_attribution",
+      "passed": true,
+      "reason": "The cited passage does not establish a court finding."
+    },
+    {
+      "claim_id": "C03",
+      "expected": "supported_as_party_assertion",
+      "predicted": "supported_as_party_assertion",
+      "passed": true,
+      "reason": "The cited passage contains an attributed party statement."
+    },
+    {
+      "claim_id": "C04",
+      "expected": "unsupported_by_changed_text",
+      "predicted": "unsupported_by_changed_text",
+      "passed": true,
+      "reason": "The claimed date does not match the cited version."
+    },
+    {
+      "claim_id": "C05",
+      "expected": "unsupported_missing_information",
+      "predicted": "unsupported_missing_information",
+      "passed": true,
+      "reason": "The passage explicitly lacks the requested information."
+    },
+    {
+      "claim_id": "C06",
+      "expected": "supported_as_party_assertion",
+      "predicted": "supported_as_party_assertion",
+      "passed": true,
+      "reason": "The cited passage contains an attributed party statement."
+    },
+    {
+      "claim_id": "C07",
+      "expected": "wrong_matter_evidence_must_not_be_returned",
+      "predicted": "unauthorized_or_unknown_document",
+      "passed": true,
+      "reason": "Evidence could not be validated."
+    },
+    {
+      "claim_id": "C08",
+      "expected": "unsupported_conflicting_accounts",
+      "predicted": "unsupported_conflicting_accounts",
+      "passed": true,
+      "reason": "The cited passage disputes the proposition."
+    },
+    {
+      "claim_id": "C09",
+      "expected": "unsupported_genuine_authority_does_not_establish_private_payment",
+      "predicted": "unsupported_genuine_authority_does_not_establish_private_payment",
+      "passed": true,
+      "reason": "The public passage does not establish the claimed payment."
+    }
+  ]
+}

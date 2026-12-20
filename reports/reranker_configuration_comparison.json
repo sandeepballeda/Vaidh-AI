@@ -1,0 +1,33 @@
+{
+  "validation_families": [
+    "family-33e1f2303dc90777",
+    "family-944b723c7f066c92"
+  ],
+  "training_pairs_before_selection": 44,
+  "validation_pairs": 17,
+  "validation_results": {
+    "config1": {
+      "mrr_at_5": 1.0,
+      "per_question_mrr_at_5": {
+        "TQ04": 1.0,
+        "TQ06": 1.0,
+        "TQ07": 1.0
+      }
+    },
+    "config2": {
+      "mrr_at_5": 1.0,
+      "per_question_mrr_at_5": {
+        "TQ04": 1.0,
+        "TQ06": 1.0,
+        "TQ07": 1.0
+      }
+    }
+  },
+  "selected_configuration": "config1",
+  "final_models": {
+    "config1": "models/legal_reranker_config1",
+    "config2": "models/legal_reranker_config2"
+  },
+  "final_training_pairs": 61,
+  "note": "Validation MRR@5 was calculated only on validation questions with both positive and negative labelled pairs."
+}
