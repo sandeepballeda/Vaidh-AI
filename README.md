@@ -124,11 +124,11 @@ The comparison identifies changes between document versions.
 
 ### Claim Verification
 
-Enter a claim and its cited evidence as JSON.
+Select a client matter, source document and version, then choose the evidence page.
 
-The verifier checks document ownership, version and exact evidence offsets before applying attribution rules.
+Enter the claim and paste the exact supporting passage. The interface calculates evidence offsets automatically.
 
-Evidence from another matter is rejected.
+The verifier checks document ownership, version, page and exact source offsets before applying attribution and changed-version rules. Evidence from another matter is rejected.
 
 ### Meeting Classification
 
@@ -155,7 +155,7 @@ Known positive relevance judgments are not exhaustive.
 ### Reranker Training
 
 - Base model: cross-encoder/ms-marco-MiniLM-L-6-v2
-- Training pairs: 60
+- Training pairs: 61
 - Epochs: 3
 - Batch size: 4
 - Learning rate: 0.00002
