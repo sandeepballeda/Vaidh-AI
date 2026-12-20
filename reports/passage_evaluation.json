@@ -1,0 +1,989 @@
+{
+  "candidate_k": 20,
+  "top_k": 5,
+  "metric_level": "passage",
+  "minimum_reference_span_coverage": 0.5,
+  "reference_coverage": "known positives, not exhaustive",
+  "summary": {
+    "hybrid": {
+      "mean_recall_at_5": 0.6,
+      "mean_mrr_at_5": 0.4333333333333333
+    },
+    "base_reranker": {
+      "mean_recall_at_5": 0.7,
+      "mean_mrr_at_5": 0.4666666666666666
+    },
+    "fine_tuned_reranker": {
+      "mean_recall_at_5": 0.7,
+      "mean_mrr_at_5": 0.475
+    }
+  },
+  "per_query": {
+    "hybrid": [
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333,
+        "top_passages": [
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 11572,
+            "offset_end": 13010
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 59678,
+            "offset_end": 61143
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 22985,
+            "offset_end": 24454
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 28738,
+            "offset_end": 30225
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          }
+        ],
+        "query_id": "Q01"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 15056,
+            "offset_end": 16471
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 11545,
+            "offset_end": 13005
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 62026,
+            "offset_end": 63432
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 24169,
+            "offset_end": 25609
+          }
+        ],
+        "query_id": "Q02"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 94233,
+            "offset_end": 95528
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 87307,
+            "offset_end": 88728
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 11545,
+            "offset_end": 13005
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 86116,
+            "offset_end": 87574
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 55107,
+            "offset_end": 56568
+          }
+        ],
+        "query_id": "Q03"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 14020,
+            "offset_end": 15535
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 48108,
+            "offset_end": 49597
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 45703,
+            "offset_end": 47209
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 10454,
+            "offset_end": 11937
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 11646,
+            "offset_end": 13127
+          }
+        ],
+        "query_id": "Q04"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 7197,
+            "offset_end": 8538
+          },
+          {
+            "document_id": "sc-d49d61fc4803b680",
+            "offset_start": 15657,
+            "offset_end": 17077
+          },
+          {
+            "document_id": "sc-d49d61fc4803b680",
+            "offset_start": 17946,
+            "offset_end": 19352
+          },
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 8259,
+            "offset_end": 9241
+          },
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 1353,
+            "offset_end": 2796
+          }
+        ],
+        "query_id": "Q05"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 3828,
+            "offset_end": 5362
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 53212,
+            "offset_end": 54739
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 52053,
+            "offset_end": 53536
+          },
+          {
+            "document_id": "sc-d49d61fc4803b680",
+            "offset_start": 17946,
+            "offset_end": 19352
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 5054,
+            "offset_end": 6562
+          }
+        ],
+        "query_id": "Q06"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "top_passages": [
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 16149,
+            "offset_end": 17620
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 17336,
+            "offset_end": 18899
+          },
+          {
+            "document_id": "sc-03d72be4fab2889e",
+            "offset_start": 48706,
+            "offset_end": 50257
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 0,
+            "offset_end": 1476
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 19760,
+            "offset_end": 21187
+          }
+        ],
+        "query_id": "Q07"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "top_passages": [
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 15383,
+            "offset_end": 16942
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 14204,
+            "offset_end": 15709
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 16615,
+            "offset_end": 18132
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 12951,
+            "offset_end": 14483
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 29495,
+            "offset_end": 30978
+          }
+        ],
+        "query_id": "Q08"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 11897,
+            "offset_end": 13348
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 13069,
+            "offset_end": 14475
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 2276,
+            "offset_end": 3789
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 1135,
+            "offset_end": 2542
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 15298,
+            "offset_end": 16887
+          }
+        ],
+        "query_id": "Q09"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 49312,
+            "offset_end": 50878
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 53212,
+            "offset_end": 54739
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 42225,
+            "offset_end": 43685
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 44592,
+            "offset_end": 46007
+          },
+          {
+            "document_id": "sc-26a337c9b53ca89f",
+            "offset_start": 8353,
+            "offset_end": 9843
+          }
+        ],
+        "query_id": "Q10"
+      }
+    ],
+    "base_reranker": [
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333,
+        "top_passages": [
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 59678,
+            "offset_end": 61143
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 22985,
+            "offset_end": 24454
+          },
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 11572,
+            "offset_end": 13010
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 8047,
+            "offset_end": 9550
+          }
+        ],
+        "query_id": "Q01"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 11545,
+            "offset_end": 13005
+          },
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 15056,
+            "offset_end": 16471
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 60866,
+            "offset_end": 62285
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 24169,
+            "offset_end": 25609
+          }
+        ],
+        "query_id": "Q02"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "top_passages": [
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 94233,
+            "offset_end": 95528
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 84906,
+            "offset_end": 86392
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 10407,
+            "offset_end": 11840
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 53918,
+            "offset_end": 55372
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 11545,
+            "offset_end": 13005
+          }
+        ],
+        "query_id": "Q03"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 14020,
+            "offset_end": 15535
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 9261,
+            "offset_end": 10735
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 12820,
+            "offset_end": 14340
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 49312,
+            "offset_end": 50878
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 8104,
+            "offset_end": 9551
+          }
+        ],
+        "query_id": "Q04"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 8259,
+            "offset_end": 9241
+          },
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 7197,
+            "offset_end": 8538
+          },
+          {
+            "document_id": "sc-d49d61fc4803b680",
+            "offset_start": 15657,
+            "offset_end": 17077
+          },
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 6055,
+            "offset_end": 7453
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 23705,
+            "offset_end": 25136
+          }
+        ],
+        "query_id": "Q05"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "top_passages": [
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 22883,
+            "offset_end": 24382
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 54415,
+            "offset_end": 55899
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 3828,
+            "offset_end": 5362
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 50902,
+            "offset_end": 52333
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 48459,
+            "offset_end": 49935
+          }
+        ],
+        "query_id": "Q06"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 19760,
+            "offset_end": 21187
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 0,
+            "offset_end": 1476
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 18602,
+            "offset_end": 20037
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 28847,
+            "offset_end": 30296
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 2367,
+            "offset_end": 3794
+          }
+        ],
+        "query_id": "Q07"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333,
+        "top_passages": [
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 15383,
+            "offset_end": 16942
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 16615,
+            "offset_end": 18132
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 14204,
+            "offset_end": 15709
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 12951,
+            "offset_end": 14483
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 29495,
+            "offset_end": 30978
+          }
+        ],
+        "query_id": "Q08"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 11897,
+            "offset_end": 13348
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 2276,
+            "offset_end": 3789
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 15298,
+            "offset_end": 16887
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 13069,
+            "offset_end": 14475
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 10818,
+            "offset_end": 12158
+          }
+        ],
+        "query_id": "Q09"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 44592,
+            "offset_end": 46007
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 49312,
+            "offset_end": 50878
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 42225,
+            "offset_end": 43685
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 53212,
+            "offset_end": 54739
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 57780,
+            "offset_end": 59280
+          }
+        ],
+        "query_id": "Q10"
+      }
+    ],
+    "fine_tuned_reranker": [
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "top_passages": [
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 59678,
+            "offset_end": 61143
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 22985,
+            "offset_end": 24454
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          },
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 11572,
+            "offset_end": 13010
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 8047,
+            "offset_end": 9550
+          }
+        ],
+        "query_id": "Q01"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 15056,
+            "offset_end": 16471
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 11545,
+            "offset_end": 13005
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 79116,
+            "offset_end": 80572
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 10407,
+            "offset_end": 11840
+          }
+        ],
+        "query_id": "Q02"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "top_passages": [
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 94233,
+            "offset_end": 95528
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 84906,
+            "offset_end": 86392
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 10407,
+            "offset_end": 11840
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 53918,
+            "offset_end": 55372
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 87307,
+            "offset_end": 88728
+          }
+        ],
+        "query_id": "Q03"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 14020,
+            "offset_end": 15535
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 8104,
+            "offset_end": 9551
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 11646,
+            "offset_end": 13127
+          },
+          {
+            "document_id": "sc-efbf193a24e75f12",
+            "offset_start": 9261,
+            "offset_end": 10735
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 48108,
+            "offset_end": 49597
+          }
+        ],
+        "query_id": "Q04"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 7197,
+            "offset_end": 8538
+          },
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 8259,
+            "offset_end": 9241
+          },
+          {
+            "document_id": "sc-d49d61fc4803b680",
+            "offset_start": 15657,
+            "offset_end": 17077
+          },
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 6055,
+            "offset_end": 7453
+          },
+          {
+            "document_id": "sc-4c4284c9c3e39208",
+            "offset_start": 1353,
+            "offset_end": 2796
+          }
+        ],
+        "query_id": "Q05"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.25,
+        "top_passages": [
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 3828,
+            "offset_end": 5362
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 22883,
+            "offset_end": 24382
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 50902,
+            "offset_end": 52333
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 54415,
+            "offset_end": 55899
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 2543,
+            "offset_end": 4128
+          }
+        ],
+        "query_id": "Q06"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 19760,
+            "offset_end": 21187
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 0,
+            "offset_end": 1476
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 16149,
+            "offset_end": 17620
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 18602,
+            "offset_end": 20037
+          },
+          {
+            "document_id": "sc-8fcec41b4f558d04",
+            "offset_start": 2367,
+            "offset_end": 3794
+          }
+        ],
+        "query_id": "Q07"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.5,
+        "top_passages": [
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 15383,
+            "offset_end": 16942
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 14204,
+            "offset_end": 15709
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 16615,
+            "offset_end": 18132
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 12951,
+            "offset_end": 14483
+          },
+          {
+            "document_id": "sc-cda23a965265eca6",
+            "offset_start": 29495,
+            "offset_end": 30978
+          }
+        ],
+        "query_id": "Q08"
+      },
+      {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 11897,
+            "offset_end": 13348
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 2276,
+            "offset_end": 3789
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 15298,
+            "offset_end": 16887
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 13069,
+            "offset_end": 14475
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 10818,
+            "offset_end": 12158
+          }
+        ],
+        "query_id": "Q09"
+      },
+      {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 49312,
+            "offset_end": 50878
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 44592,
+            "offset_end": 46007
+          },
+          {
+            "document_id": "sc-d49d61fc4803b680",
+            "offset_start": 19065,
+            "offset_end": 20541
+          },
+          {
+            "document_id": "sc-abaf0e20b5b849c1",
+            "offset_start": 53212,
+            "offset_end": 54739
+          },
+          {
+            "document_id": "sc-ab2a746e4d3deaf9",
+            "offset_start": 42225,
+            "offset_end": 43685
+          }
+        ],
+        "query_id": "Q10"
+      }
+    ]
+  }
+}

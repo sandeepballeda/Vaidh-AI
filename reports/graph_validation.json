@@ -1,0 +1,25 @@
+{
+  "nodes": 244,
+  "edges": 2,
+  "isolated_nodes": 240,
+  "valid_edges": [
+    {
+      "source_id": "sc-20b8205f2493d30c",
+      "source_title": "Central Bank Of India vs Ravindra And Ors",
+      "target_id": "sc-907a771e392fee2e",
+      "target_title": "Central Bank Of India vs Ravindra & Ors",
+      "citation": "1996 SCC 5 279",
+      "valid": true
+    },
+    {
+      "source_id": "sc-a2ed0c333c005b26",
+      "source_title": "M/S. Kailash Nath Associates vs Delhi Development Authority & Anr",
+      "target_id": "sc-796c056cd27c4167",
+      "target_title": "Fateh Chand vs Balkishan Das",
+      "citation": "1964 SCR 1 515",
+      "valid": true
+    }
+  ],
+  "invalid_edges": [],
+  "validation_scope": "Normalized citation matching against source text and target citation metadata. Not independent legal verification."
+}

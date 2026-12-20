@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.zip
+models/
+Applied_AI_Student_Pack/
+logs/
+outputs/
