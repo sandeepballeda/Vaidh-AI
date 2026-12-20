@@ -483,51 +483,124 @@ elif section == "Document Comparison":
             st.error(f"Comparison failed: {exc}")
 
 
+
 elif section == "Claim Verification":
+    from src.comparison.document_compare import read_document
+
     st.header("Claim Verification")
 
-    matter = st.selectbox("Matter", ["matter-a", "matter-b"])
+    matter = st.selectbox(
+        "Matter",
+        ["matter-a", "matter-b"],
+        key="claim_matter",
+    )
 
     claim = st.text_area("Claim to verify")
 
-    evidence_input = st.text_area(
-        "Cited evidence (JSON)",
-        value=json.dumps({
-            "document_id": "matter-a-petition",
-            "version_id": "v1",
-            "page": 1,
-            "offset_start": 0,
-            "offset_end": 0,
-            "exact_text": ""
-        }, indent=2),
-        height=230,
+    if matter == "matter-a":
+        documents = {
+            "Petition — v1": ("matter-a-petition", "v1", "petition.pdf"),
+            "Original reply — v1": (
+                "matter-a-response", "v1", "response_v1.pdf"
+            ),
+            "Corrected reply — v2": (
+                "matter-a-response", "v2", "response_v2.pdf"
+            ),
+        }
+    else:
+        documents = {
+            "Private note — v1": (
+                "matter-b-note", "v1", "private_note.pdf"
+            ),
+            "Response — v1": (
+                "matter-b-response", "v1", "response.pdf"
+            ),
+        }
+
+    selected = st.selectbox(
+        "Source document and version",
+        list(documents.keys()),
+        key="claim_source_document",
     )
 
-    st.caption(
-        "Use exact source text and matching character offsets. "
-        "Public evidence also requires text_sha256."
-    )
+    document_id, version_id, filename = documents[selected]
 
-    if st.button("Verify claim"):
-        if not claim.strip():
-            st.warning("Enter a claim first.")
-        else:
-            try:
-                evidence = json.loads(evidence_input)
+    try:
+        document = read_document(matter, filename)
+        pages = document["pages"]
 
-                if not isinstance(evidence, dict):
-                    raise ValueError("Evidence must be a JSON object.")
+        page_numbers = [page["page"] for page in pages]
 
-                result = verify_claim(matter, claim.strip(), evidence)
-                st.write("Status:", result.get("status"))
-                st.write("Reason:", result.get("reason"))
-                st.json(result)
+        page_number = st.selectbox(
+            "Source page",
+            page_numbers,
+            key="claim_source_page",
+        )
 
-            except Exception as exc:
-                st.error(f"Verification failed: {exc}")
+        page = next(
+            item for item in pages
+            if item["page"] == page_number
+        )
 
+        source_text = page["text"]
 
-elif section == "Meeting Classification":
+        st.text_area(
+            "Extracted source text",
+            value=source_text,
+            height=220,
+            disabled=True,
+            key=f"claim_source_preview_{matter}_{document_id}_{version_id}_{page_number}",
+        )
+
+        exact_text = st.text_area(
+            "Copy the exact supporting sentence or passage above",
+            height=120,
+            key=f"claim_exact_evidence_{matter}_{document_id}_{version_id}_{page_number}",
+        )
+
+        if st.button("Verify claim", key="verify_claim_button"):
+            if not claim.strip():
+                st.warning("Enter a claim first.")
+
+            elif not exact_text.strip():
+                st.warning("Select or enter exact source evidence.")
+
+            else:
+                start = source_text.find(exact_text)
+                end = start + len(exact_text) if start >= 0 else -1
+
+                if start < 0:
+                    st.error(
+                        "The evidence text does not exactly match "
+                        "the extracted source page. Copy it directly "
+                        "from the source preview."
+                    )
+                else:
+                    evidence = {
+                        "document_id": document_id,
+                        "version_id": version_id,
+                        "page": page_number,
+                        "offset_start": start,
+                        "offset_end": end,
+                        "exact_text": exact_text,
+                    }
+
+                    result = verify_claim(
+                        matter,
+                        claim.strip(),
+                        evidence,
+                    )
+
+                    st.write("Source:", selected)
+                    st.write("Page:", page_number)
+                    st.write("Evidence offsets:", start, "–", end)
+                    st.write("Status:", result.get("status"))
+                    st.write("Reason:", result.get("reason"))
+                    st.json(result)
+
+    except Exception as exc:
+        st.error(f"Could not load source document: {exc}")
+
     st.header("Meeting Classification")
 
     previous = st.text_area("Previous context (optional)")

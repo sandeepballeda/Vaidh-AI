@@ -32,6 +32,19 @@ def dates(text):
     )
 
 
+def corrected_dates(text):
+    """Return explicitly superseded dates and their replacements."""
+    pattern = (
+        r"\bcorrects?\b.{0,250}?\bfrom\s+"
+        r"(\d{1,2}\s+(?:january|february|march|april|may|june|"
+        r"july|august|september|october|november|december)\s+\d{4})"
+        r"\s+to\s+"
+        r"(\d{1,2}\s+(?:january|february|march|april|may|june|"
+        r"july|august|september|october|november|december)\s+\d{4})"
+    )
+    return re.findall(pattern, text)
+
+
 def verify_claim(matter_id, claim, evidence):
     document_id = evidence.get("document_id", "")
     public = document_id.startswith("sc-")
@@ -66,12 +79,21 @@ def verify_claim(matter_id, claim, evidence):
             "The cited passage does not establish a court finding.",
         )
 
+    # Explicit corrections override dates mentioned as historical text.
+    claim_dates = dates(claim_text)
+    for old_date, new_date in corrected_dates(passage):
+        if old_date in claim_dates and old_date != new_date:
+            return result(
+                "unsupported_by_changed_text",
+                f"The cited version explicitly corrects {old_date} to {new_date}.",
+            )
+
     # Explicitly missing information cannot establish a date.
     if re.search(
         r"\b(?:does not state|does not specify|not recorded|"
         r"unknown|not establish)\b",
         passage,
-    ) and dates(claim_text):
+    ) and claim_dates:
         return result(
             "unsupported_missing_information",
             "The passage explicitly lacks the requested information.",
@@ -88,8 +110,6 @@ def verify_claim(matter_id, claim, evidence):
 
     claim_amounts = amounts(claim_text)
     evidence_amounts = amounts(passage)
-
-    claim_dates = dates(claim_text)
     evidence_dates = dates(passage)
 
     if public and (
