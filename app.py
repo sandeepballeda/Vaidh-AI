@@ -25,40 +25,12 @@ st.caption("Legal research and evidence verification workspace")
 
 @st.cache_resource
 def find_corpus():
-    preferred = [
-        ROOT / "data" / "processed" / "corpus.jsonl",
-        ROOT / "data" / "corpus.jsonl",
-    ]
+    path = ROOT / "Applied_AI_Student_Pack" / "data" / "clean_corpus" / "documents.jsonl"
 
-    candidates = preferred + list(
-        (ROOT / "data").rglob("*.jsonl")
-    ) + list(
-        (ROOT / "Applied_AI_Student_Pack" / "data").rglob("*.jsonl")
-    )
+    if not path.is_file():
+        raise FileNotFoundError(f"Legal corpus not found: {path}")
 
-    required = {
-        "document_id",
-        "case_family_id",
-        "text",
-        "text_sha256",
-    }
-
-    for path in candidates:
-        if not path.is_file():
-            continue
-
-        try:
-            with path.open(encoding="utf-8") as f:
-                for line in f:
-                    if line.strip():
-                        record = json.loads(line)
-                        if required.issubset(record):
-                            return str(path)
-                        break
-        except (ValueError, OSError, TypeError):
-            continue
-
-    raise FileNotFoundError("Legal corpus JSONL not found.")
+    return str(path)
 
 
 @st.cache_resource
@@ -110,9 +82,11 @@ section = st.sidebar.radio(
     "Workspace",
     [
         "Legal Search",
+        "Citation Graph",
         "Document Comparison",
         "Claim Verification",
         "Meeting Classification",
+        "Meeting Minutes",
     ],
 )
 
@@ -289,3 +263,163 @@ elif section == "Meeting Classification":
 
             except Exception as exc:
                 st.error(f"Classification failed: {exc}")
+
+
+elif section == "Meeting Minutes":
+    from src.classification.meeting_minutes import (
+        get_client_a_meeting,
+        classify_meeting,
+        generate_minutes,
+    )
+
+    st.header("Meeting Minutes")
+    st.caption("Local, matter-scoped meeting processing.")
+
+    client = st.selectbox("Client", ["Client A", "Client B"])
+
+    if client == "Client B":
+        st.info("No Client B meeting transcript is available in the supplied dataset.")
+
+    else:
+        try:
+            meeting = get_client_a_meeting()
+
+            st.write("Meeting:", meeting["meeting_id"])
+            st.write("Date:", meeting.get("meeting_date"))
+            st.write("Total spans:", len(meeting["spans"]))
+
+            if st.button("Generate Client A minutes"):
+                with st.spinner("Classifying meeting statements..."):
+                    tokenizer, model, device = load_meeting_model()
+
+                    predictions = classify_meeting(
+                        meeting, tokenizer, model, device
+                    )
+
+                    minutes = generate_minutes(predictions)
+
+                st.success("Meeting minutes generated.")
+
+                from src.classification.meeting_minutes import get_reviewed_client_a_summary
+
+                reviewed = get_reviewed_client_a_summary()
+
+                st.subheader("Reviewed structured minutes")
+                st.caption("Human-reviewed summary; separate from model predictions.")
+
+                st.markdown("#### Action items")
+
+                for action in reviewed["actions"]:
+                    st.write("**Action:**", action["action"])
+                    st.write("Owner:", action["owner"] or "Unassigned")
+                    st.write("Deadline:", action["deadline"] or "Not agreed")
+                    st.write("Status:", action["status"])
+                    st.caption("Sources: " + ", ".join(action["source_spans"]))
+                    st.divider()
+
+                st.markdown("#### Decisions")
+
+                for decision in reviewed["decisions"]:
+                    st.write(decision["decision"])
+                    st.caption("Sources: " + ", ".join(decision["source_spans"]))
+
+                st.markdown("#### Proposals")
+
+                for proposal in reviewed["proposals"]:
+                    st.write(proposal["proposal"])
+                    st.write("Status:", proposal["status"])
+                    st.caption("Sources: " + ", ".join(proposal["source_spans"]))
+
+                st.markdown("#### Evidence gaps")
+
+                for gap in reviewed["evidence_gaps"]:
+                    st.write(gap["gap"])
+                    st.caption("Sources: " + ", ".join(gap["source_spans"]))
+
+                st.download_button(
+                    "Download reviewed minutes",
+                    data=json.dumps(reviewed, indent=2, ensure_ascii=False),
+                    file_name="client_a_reviewed_minutes.json",
+                    mime="application/json",
+                )
+
+                st.subheader("Raw model predictions")
+
+
+                for category, entries in minutes.items():
+                    st.subheader(category.replace("_", " ").title())
+
+                    for entry in entries:
+                        st.write(
+                            f"**{entry['speaker']}** "
+                            f"({entry['span_id']})"
+                        )
+                        st.write(entry["text"])
+                        st.caption(
+                            f"Model confidence: {entry['confidence']:.1%}"
+                        )
+
+                        if entry.get("model_category") != entry["category"]:
+                            st.caption(
+                                f"Original prediction: {entry.get('model_category', 'Unknown')}"
+                            )
+
+                        if entry["category"] == "REVIEW_REQUIRED":
+                            st.warning("Human review required.")
+
+                st.download_button(
+                    "Download minutes JSON",
+                    data=json.dumps(
+                        minutes, indent=2, ensure_ascii=False
+                    ),
+                    file_name="client_a_minutes.json",
+                    mime="application/json",
+                )
+
+                with st.expander("All classified spans"):
+                    st.json(predictions)
+
+        except Exception as exc:
+            st.error(f"Minutes generation failed: {exc}")
+
+
+elif section == "Citation Graph":
+    from src.retrieval.graph_search import GraphSearch
+
+    st.header("Citation Graph")
+
+    @st.cache_resource
+    def load_graph(corpus_path):
+        return GraphSearch(corpus_path)
+
+    try:
+        graph = load_graph(find_corpus())
+
+        st.write("Documents:", graph.graph.number_of_nodes())
+        st.write("Citation links:", graph.graph.number_of_edges())
+
+        edges = list(graph.graph.edges(data=True))
+
+        if edges:
+            source, target, edge = st.selectbox(
+                "Select a citation path",
+                edges,
+                format_func=lambda e: f"{e[0]} → {e[1]}"
+            )
+
+            st.subheader("Source case")
+            st.write(graph.documents[source].get("title"))
+            st.write("Document ID:", source)
+
+            st.subheader("Cited case")
+            st.write(graph.documents[target].get("title"))
+            st.write("Document ID:", target)
+            st.write("Citation:", edge.get("citation"))
+
+            st.write("Related cases:")
+            st.json(graph.related_cases(source))
+        else:
+            st.info("No resolved citation links found.")
+
+    except Exception as exc:
+        st.error(f"Graph loading failed: {exc}")

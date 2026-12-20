@@ -1,0 +1,135 @@
+{
+  "method": "Hybrid retrieval; warm embedding cache",
+  "limitations": [
+    "One timed run per condition per query.",
+    "RSS sampled after each query in the same process.",
+    "RSS is not isolated cache memory or peak memory.",
+    "Cache population and index initialization excluded.",
+    "Baseline runs first; timings may have order effects."
+  ],
+  "summary": {
+    "query_count": 10,
+    "mean_before_ms": 24.240882994490676,
+    "mean_after_ms": 13.422600098419935,
+    "latency_reduction_percent": 44.62825425348349,
+    "before_mean_recall_at_5": 0.6,
+    "after_mean_recall_at_5": 0.6,
+    "before_mean_mrr_at_5": 0.4333333333333333,
+    "after_mean_mrr_at_5": 0.4333333333333333,
+    "all_top_5_identical": true,
+    "max_observed_process_rss_mb": 539.1875,
+    "cached_queries": 10
+  },
+  "per_query": [
+    {
+      "query_id": "Q01",
+      "before_seconds": 0.05231624998850748,
+      "after_seconds": 0.010140250000404194,
+      "before_recall_at_5": 1.0,
+      "after_recall_at_5": 1.0,
+      "before_mrr_at_5": 0.3333333333333333,
+      "after_mrr_at_5": 0.3333333333333333,
+      "same_top_5": true,
+      "process_rss_mb": 534.5625
+    },
+    {
+      "query_id": "Q02",
+      "before_seconds": 0.021306125010596588,
+      "after_seconds": 0.013215874991146848,
+      "before_recall_at_5": 0.0,
+      "after_recall_at_5": 0.0,
+      "before_mrr_at_5": 0.0,
+      "after_mrr_at_5": 0.0,
+      "same_top_5": true,
+      "process_rss_mb": 534.890625
+    },
+    {
+      "query_id": "Q03",
+      "before_seconds": 0.022874040994793177,
+      "after_seconds": 0.016195708012674004,
+      "before_recall_at_5": 0.0,
+      "after_recall_at_5": 0.0,
+      "before_mrr_at_5": 0.0,
+      "after_mrr_at_5": 0.0,
+      "same_top_5": true,
+      "process_rss_mb": 534.984375
+    },
+    {
+      "query_id": "Q04",
+      "before_seconds": 0.023904375004349276,
+      "after_seconds": 0.015940083976602182,
+      "before_recall_at_5": 1.0,
+      "after_recall_at_5": 1.0,
+      "before_mrr_at_5": 1.0,
+      "after_mrr_at_5": 1.0,
+      "same_top_5": true,
+      "process_rss_mb": 538.6875
+    },
+    {
+      "query_id": "Q05",
+      "before_seconds": 0.02034541597822681,
+      "after_seconds": 0.013640624994877726,
+      "before_recall_at_5": 1.0,
+      "after_recall_at_5": 1.0,
+      "before_mrr_at_5": 1.0,
+      "after_mrr_at_5": 1.0,
+      "same_top_5": true,
+      "process_rss_mb": 538.71875
+    },
+    {
+      "query_id": "Q06",
+      "before_seconds": 0.019718583003850654,
+      "after_seconds": 0.013152499974239618,
+      "before_recall_at_5": 0.0,
+      "after_recall_at_5": 0.0,
+      "before_mrr_at_5": 0.0,
+      "after_mrr_at_5": 0.0,
+      "same_top_5": true,
+      "process_rss_mb": 538.765625
+    },
+    {
+      "query_id": "Q07",
+      "before_seconds": 0.017152582993730903,
+      "after_seconds": 0.00937162499758415,
+      "before_recall_at_5": 1.0,
+      "after_recall_at_5": 1.0,
+      "before_mrr_at_5": 0.5,
+      "after_mrr_at_5": 0.5,
+      "same_top_5": true,
+      "process_rss_mb": 538.828125
+    },
+    {
+      "query_id": "Q08",
+      "before_seconds": 0.0192052079946734,
+      "after_seconds": 0.010533624998060986,
+      "before_recall_at_5": 1.0,
+      "after_recall_at_5": 1.0,
+      "before_mrr_at_5": 0.5,
+      "after_mrr_at_5": 0.5,
+      "same_top_5": true,
+      "process_rss_mb": 538.984375
+    },
+    {
+      "query_id": "Q09",
+      "before_seconds": 0.02252041597967036,
+      "after_seconds": 0.016816292016301304,
+      "before_recall_at_5": 1.0,
+      "after_recall_at_5": 1.0,
+      "before_mrr_at_5": 1.0,
+      "after_mrr_at_5": 1.0,
+      "same_top_5": true,
+      "process_rss_mb": 539.09375
+    },
+    {
+      "query_id": "Q10",
+      "before_seconds": 0.023065832996508107,
+      "after_seconds": 0.015219417022308335,
+      "before_recall_at_5": 0.0,
+      "after_recall_at_5": 0.0,
+      "before_mrr_at_5": 0.0,
+      "after_mrr_at_5": 0.0,
+      "same_top_5": true,
+      "process_rss_mb": 539.1875
+    }
+  ]
+}

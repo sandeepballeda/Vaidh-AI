@@ -1,0 +1,225 @@
+{
+  "graph_document_ids": [
+    "sc-796c056cd27c4167",
+    "sc-7e4e483983b04ca5",
+    "sc-a2ed0c333c005b26",
+    "statute-contract-extract"
+  ],
+  "examined_paths": [
+    {
+      "source": "sc-a2ed0c333c005b26",
+      "target": "sc-796c056cd27c4167",
+      "citation": "1964 SCR 1 515"
+    }
+  ],
+  "summary": {
+    "graph_off": {
+      "recall_at_5": 0.6666666666666666,
+      "mrr_at_5": 0.4444444444444444
+    },
+    "graph_on": {
+      "recall_at_5": 0.6666666666666666,
+      "mrr_at_5": 0.4444444444444444
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "Q01",
+      "graph_off": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333,
+        "top_passages": [
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 11572,
+            "offset_end": 13010
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 59678,
+            "offset_end": 61143
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 22985,
+            "offset_end": 24454
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 28738,
+            "offset_end": 30225
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          }
+        ]
+      },
+      "graph_on": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.3333333333333333,
+        "top_passages": [
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 11572,
+            "offset_end": 13010
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 59678,
+            "offset_end": 61143
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 22985,
+            "offset_end": 24454
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 28738,
+            "offset_end": 30225
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          }
+        ]
+      },
+      "linked_document_ids": []
+    },
+    {
+      "query_id": "Q02",
+      "graph_off": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 15056,
+            "offset_end": 16471
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 11545,
+            "offset_end": 13005
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 62026,
+            "offset_end": 63432
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 24169,
+            "offset_end": 25609
+          }
+        ]
+      },
+      "graph_on": {
+        "recall_at_5": 0.0,
+        "mrr_at_5": 0.0,
+        "top_passages": [
+          {
+            "document_id": "sc-7e4e483983b04ca5",
+            "offset_start": 15056,
+            "offset_end": 16471
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 80280,
+            "offset_end": 81726
+          },
+          {
+            "document_id": "sc-26aa2adfaf277f30",
+            "offset_start": 11545,
+            "offset_end": 13005
+          },
+          {
+            "document_id": "sc-2438a5933b0f5db1",
+            "offset_start": 62026,
+            "offset_end": 63432
+          },
+          {
+            "document_id": "sc-796c056cd27c4167",
+            "offset_start": 24169,
+            "offset_end": 25609
+          }
+        ]
+      },
+      "linked_document_ids": []
+    },
+    {
+      "query_id": "Q09",
+      "graph_off": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 11897,
+            "offset_end": 13348
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 13069,
+            "offset_end": 14475
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 2276,
+            "offset_end": 3789
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 1135,
+            "offset_end": 2542
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 15298,
+            "offset_end": 16887
+          }
+        ]
+      },
+      "graph_on": {
+        "recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "top_passages": [
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 11897,
+            "offset_end": 13348
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 13069,
+            "offset_end": 14475
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 2276,
+            "offset_end": 3789
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 1135,
+            "offset_end": 2542
+          },
+          {
+            "document_id": "statute-contract-extract",
+            "offset_start": 15298,
+            "offset_end": 16887
+          }
+        ]
+      },
+      "linked_document_ids": []
+    }
+  ]
+}
