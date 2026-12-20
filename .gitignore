@@ -10,3 +10,8 @@ models/
 Applied_AI_Student_Pack/
 logs/
 outputs/
+
+# Local backup files
+*.backup
+*.before_minutes
+*_backup.py

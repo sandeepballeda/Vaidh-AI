@@ -88,29 +88,35 @@ measurement of fine-tuning alone.
 
 ## 7. Performance Optimization
 
-A repeated-query embedding cache was evaluated using query Q01.
+A repeated-query embedding cache was evaluated across 10 public
+queries. Mean warm-query latency decreased from 24.24 ms to
+13.42 ms (44.63%). Top-five results were identical for all
+10 queries. Recall@5 remained 0.60 and MRR@5 remained 0.4333.
 
-- Before caching: 17.06 ms average
-- After caching: 7.33 ms average
-- Latency reduction: 57.06%
-- Speedup: 2.33x
-- Runs per condition: 3
-- Identical top-five results: Yes
+Maximum observed process RSS was 539.19 MB. Index initialization
+and cache population were excluded. This was a small, sequential
+benchmark, not an isolated peak-memory measurement.
 
-This is a small warm-query benchmark, not a comprehensive
-production latency or memory evaluation.
+## 8. Additional Validation and Limitations
 
-## 8. Limitations and Future Work
+Graph-enabled and disabled retrieval both achieved Recall@5 of
+0.6667 and MRR@5 of 0.4444 on the tested queries. The graph
+contains only two validated edges, limiting its usefulness.
 
-- Citation graph coverage is limited.
-- Graph-enabled versus graph-disabled evaluation remains incomplete.
-- Claim verification uses rules rather than general semantic reasoning.
-- Meeting classification requires a controlled same-architecture
-  fine-tuning comparison for stronger conclusions.
-- Query caching should be evaluated across more queries and measured
-  for memory usage.
-- The application should integrate all evaluated components into
-  the interactive interface.
+OCR evaluation recorded zero errors in 318 English characters
+and three errors in 307 Hindi characters (CER approximately 0.98%).
+
+The Client A meeting summary includes manually reviewed actions,
+decisions and evidence gaps, separately from raw model predictions.
+
+Cross-matter evidence rejection and simulated retrieval failure
+handling passed functional checks. Python compilation and
+dependency consistency checks also passed.
+
+Limitations include small evaluation sets, incomplete relevance
+judgments, rule-based claim verification, sparse citation links,
+and imperfect meeting classification. The matter checks do not
+provide production user authentication or authorization.
 
 ## 9. Reproducibility
 

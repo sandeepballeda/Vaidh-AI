@@ -274,3 +274,67 @@ evidence ownership before claim verification.
 
 Do not include virtual environments, credentials or private account
 information in the submission ZIP.
+
+
+## 15. Additional Evaluation and Validation
+
+### Retrieval performance
+
+A warm-query benchmark across 10 public queries measured:
+
+- Before caching: 24.24 ms average
+- After caching: 13.42 ms average
+- Observed latency reduction: 44.63%
+- Identical top-five results: 10/10 queries
+- Recall@5: 0.60 in both configurations
+- MRR@5: 0.4333 in both configurations
+- Maximum observed process RSS: 539.19 MB
+
+These measurements exclude initial indexing and cache population.
+They are not isolated peak-memory measurements.
+
+### Citation graph
+
+- Nodes: 244
+- Validated citation edges: 2
+- Isolated nodes: 240
+- Graph-enabled and disabled Recall@5: 0.6667
+- Graph-enabled and disabled MRR@5: 0.4444
+
+The limited graph coverage prevents a strong conclusion about
+the benefit of graph-based retrieval.
+
+### OCR evaluation
+
+- English: 0 character errors across 318 characters
+- Hindi: 3 character errors across 307 characters
+- Hindi character error rate: approximately 0.98%
+
+### Meeting minutes
+
+The application includes a reviewed Client A meeting summary
+with actions, decisions, evidence gaps and source references.
+
+The reviewed summary is separate from the raw model predictions.
+It is not presented as fully automatic extraction.
+
+### Functional validation
+
+- Cross-matter evidence rejection: passed
+- Unsupported amount detection: passed
+- Changed document version checks: passed
+- Unsupported attribution detection: passed
+- Simulated retrieval failure: handled without application crash
+- Python compilation: passed
+- Dependency consistency check: passed
+
+Matter selection and evidence validation are not a substitute
+for production authentication and authorization.
+
+### Evaluation limitations
+
+The reranker training pairs were generated from training data;
+manual relevance validation is not established for all pairs.
+The meeting model comparison uses different architectures,
+so the measured improvement cannot be attributed solely to
+fine-tuning.
