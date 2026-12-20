@@ -1,4 +1,15 @@
+import os
+
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
+import torch
+torch.set_num_threads(1)
+
 import json
+import re
 from pathlib import Path
 
 import streamlit as st
@@ -33,6 +44,18 @@ def find_corpus():
     return str(path)
 
 
+@st.cache_data(show_spinner=False)
+def load_source_record(corpus_path, document_id):
+    with open(corpus_path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            if record.get("document_id") == document_id:
+                return record
+    return None
+
+
 @st.cache_resource
 def load_search(corpus_path):
     return HybridSearch(corpus_path)
@@ -63,6 +86,12 @@ def load_meeting_model():
     return tokenizer, model, device
 
 
+@st.cache_resource
+def load_legal_reranker():
+    from src.retrieval.reranker import LegalReranker
+    return LegalReranker(ROOT / "models" / "legal_reranker")
+
+
 LABELS = [
     "OTHER",
     "FACT",
@@ -82,6 +111,7 @@ section = st.sidebar.radio(
     "Workspace",
     [
         "Legal Search",
+        "Judgment-Based Research",
         "Citation Graph",
         "Document Comparison",
         "Claim Verification",
@@ -108,7 +138,14 @@ if section == "Legal Search":
                 with st.spinner("Loading retrieval models and searching..."):
                     corpus = find_corpus()
                     searcher = load_search(corpus)
-                    results = searcher.search(query.strip(), top_k=top_k)
+                    candidates = searcher.search(
+                        query.strip(), top_k=max(20, top_k),
+                        candidate_k=max(20, top_k),
+                    )
+                    reranker = load_legal_reranker()
+                    results = reranker.rerank(
+                        query.strip(), candidates, top_k=top_k
+                    )
 
                 st.success(f"Retrieved {len(results)} passages")
 
@@ -118,16 +155,297 @@ if section == "Legal Search":
                     st.write("Court:", result.get("court"))
                     st.write("Decision date:", result.get("decision_date"))
                     st.write("RRF score:", result.get("score"))
+                    st.write("Reranker score:", result.get("rerank_score"))
                     st.write(
                         "Offsets:",
                         result.get("offset_start"),
                         result.get("offset_end"),
                     )
-                    st.text(result.get("text", ""))
+                    with st.expander("Open original source and passage context"):
+                        source = load_source_record(
+                            corpus, result.get("document_id")
+                        )
+
+                        if source is None:
+                            st.warning("Original source document was not found.")
+                            st.text(result.get("text", ""))
+                        else:
+                            st.write("Original document:", source.get("title"))
+                            st.write("Document type:", source.get("document_type"))
+                            st.write("Court:", source.get("court"))
+                            st.write("Decision date:", source.get("decision_date"))
+
+                            source_text = source.get("text", "")
+                            start = result.get("offset_start")
+                            end = result.get("offset_end")
+
+                            if (
+                                isinstance(start, int)
+                                and isinstance(end, int)
+                                and 0 <= start < end <= len(source_text)
+                            ):
+                                context_start = max(0, start - 500)
+                                context_end = min(len(source_text), end + 500)
+
+                                st.caption(
+                                    f"Original character range: {start}–{end} "
+                                    f"of {len(source_text)}"
+                                )
+
+                                st.markdown("**Exact passage from original source**")
+                                st.code(source_text[start:end])
+
+                                st.markdown("**Surrounding source context**")
+                                st.text(source_text[context_start:context_end])
+
+                                if source_text[start:end].strip() != result.get("text", "").strip():
+                                    st.info(
+                                        "The retrieved passage differs slightly "
+                                        "from the original source text. Both are "
+                                        "shown for inspection."
+                                    )
+                                    st.markdown("**Retrieved passage**")
+                                    st.text(result.get("text", ""))
+                            else:
+                                st.warning(
+                                    "The passage offsets are invalid for this "
+                                    "source. Showing the retrieved passage instead."
+                                )
+                                st.text(result.get("text", ""))
+
                     st.divider()
 
             except Exception as exc:
                 st.error(f"Search failed: {exc}")
+
+
+elif section == "Judgment-Based Research":
+    st.header("Judgment-Based Research & Cited Answers")
+    st.caption(
+        "Extractive legal research with citations verified against original sources."
+    )
+
+    st.info(
+        "Corpus: 241 judgments and 3 statutory extracts. "
+        "Original petition documents are not available."
+    )
+
+    question = st.text_area(
+        "Enter your legal research question",
+        placeholder=(
+            "Who was competent to accept Gamdoor Singh's voluntary retirement?"
+        ),
+        key="research_question",
+    )
+
+    top_k = st.slider(
+        "Number of supporting sources",
+        min_value=1,
+        max_value=10,
+        value=5,
+        key="research_top_k",
+    )
+
+    if st.button("Research and generate cited answer"):
+        if not question.strip():
+            st.warning("Enter a legal research question first.")
+        else:
+            try:
+                with st.spinner("Retrieving and verifying legal evidence..."):
+                    corpus = find_corpus()
+                    searcher = load_search(corpus)
+
+                    candidates = searcher.search(
+                        question.strip(),
+                        top_k=20,
+                        candidate_k=20,
+                    )
+
+                    reranker = load_legal_reranker()
+                    results = reranker.rerank(
+                        question.strip(),
+                        candidates,
+                        top_k=top_k,
+                    )
+
+                verified = []
+
+                for result in results:
+                    source = load_source_record(
+                        corpus, result.get("document_id")
+                    )
+
+                    if source is None:
+                        continue
+
+                    source_text = source.get("text", "")
+                    start_offset = result.get("offset_start")
+                    end_offset = result.get("offset_end")
+
+                    if not (
+                        isinstance(start_offset, int)
+                        and isinstance(end_offset, int)
+                        and 0 <= start_offset < end_offset <= len(source_text)
+                    ):
+                        continue
+
+                    passage = source_text[start_offset:end_offset].strip()
+
+                    if passage:
+                        verified.append({
+                            "result": result,
+                            "source": source,
+                            "passage": passage,
+                        })
+
+                if not verified:
+                    st.warning(
+                        "Insufficient evidence: no retrieved passages could "
+                        "be verified against their original documents."
+                    )
+                else:
+                    # Extract relevant sentences from verified passages.
+                    stop_words = {
+                        "the", "and", "for", "that", "this", "with",
+                        "from", "what", "when", "where", "which", "who",
+                        "was", "were", "are", "is", "the", "did", "does",
+                        "under", "into", "about", "court", "case",
+                        "legal", "please", "explain", "describe",
+                    }
+
+                    query_terms = {
+                        word.lower()
+                        for word in re.findall(r"[A-Za-z0-9']+", question)
+                        if len(word) >= 3 and word.lower() not in stop_words
+                    }
+
+                    sentence_candidates = []
+
+                    for citation_number, item in enumerate(verified, 1):
+                        sentences = re.split(
+                            r"(?<=[.!?])\s+",
+                            item["passage"].replace("\n", " "),
+                        )
+
+                        for sentence in sentences:
+                            sentence = sentence.strip(" \t\r\n\"")
+                            if len(sentence) < 45:
+                                continue
+
+                            words = {
+                                word.lower()
+                                for word in re.findall(
+                                    r"[A-Za-z0-9']+", sentence
+                                )
+                            }
+                            overlap = query_terms.intersection(words)
+
+                            if len(overlap) >= 2:
+                                score = len(overlap) / max(
+                                    1, len(query_terms)
+                                )
+                                sentence_candidates.append({
+                                    "sentence": sentence,
+                                    "citation": citation_number,
+                                    "score": score,
+                                })
+
+                    sentence_candidates.sort(
+                        key=lambda item: item["score"],
+                        reverse=True,
+                    )
+
+                    # Keep the strongest non-duplicate evidence sentences.
+                    selected = []
+                    seen = set()
+
+                    for item in sentence_candidates:
+                        normalized = item["sentence"].lower()
+                        if normalized in seen:
+                            continue
+                        seen.add(normalized)
+                        selected.append(item)
+                        if len(selected) == 4:
+                            break
+
+                    st.subheader("Extractive answer")
+
+                    if not selected:
+                        st.warning(
+                            "Insufficient evidence for a concise answer. "
+                            "The verified source passages are available below "
+                            "for manual review. No legal conclusion has been generated."
+                        )
+                    else:
+                        st.caption(
+                            "The statements below are selected directly from "
+                            "retrieved source text. They are not newly generated "
+                            "or independently interpreted legal advice."
+                        )
+
+                        for item in selected:
+                            st.markdown(
+                                f"- {item['sentence']} "
+                                f"**[{item['citation']}]**"
+                            )
+
+                    st.subheader("Verified citations")
+
+                    for citation_number, item in enumerate(verified, 1):
+                        source = item["source"]
+                        result = item["result"]
+                        source_text = source.get("text", "")
+                        start_offset = result["offset_start"]
+                        end_offset = result["offset_end"]
+
+                        st.markdown(
+                            f"### [{citation_number}] "
+                            f"{source.get('title', 'Untitled')}"
+                        )
+                        st.write(
+                            "Document type:",
+                            source.get("document_type", "Unknown"),
+                        )
+                        st.write(
+                            "Court:",
+                            source.get("court", "Unknown"),
+                        )
+                        st.write(
+                            "Decision date:",
+                            source.get("decision_date", "Unknown"),
+                        )
+                        st.write(
+                            "Document ID:",
+                            result.get("document_id"),
+                        )
+
+                        with st.expander(
+                            f"Inspect original source [{citation_number}]"
+                        ):
+                            st.caption(
+                                f"Original character offsets: "
+                                f"{start_offset}–{end_offset}"
+                            )
+                            st.markdown("**Exact original passage**")
+                            st.code(item["passage"])
+
+                            left = max(0, start_offset - 500)
+                            right = min(
+                                len(source_text), end_offset + 500
+                            )
+
+                            st.markdown("**Surrounding source context**")
+                            st.text(source_text[left:right])
+
+                        st.divider()
+
+                    st.success(
+                        f"{len(verified)} source passages verified "
+                        "against their original documents."
+                    )
+
+            except Exception as exc:
+                st.error(f"Research failed: {exc}")
 
 
 elif section == "Document Comparison":
